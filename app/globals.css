@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/ordibehesht-font@v1.0.0/dist/font-face.css');
+
+@theme {
+  --font-sans: 'Ordibehesht', var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    font-size: 106%; /* Increase overall site typography size by ~6% for optimal legibility */
+  }
+  
+  html.dark body {
+    background-color: #0a0a0c;
+    color: #ffffff;
+  }
+  
+  body {
+    font-family: 'Ordibehesht', var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    color: #020617;
+    line-height: 1.65;
+    transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Increase font weight & color intensity for all site elements outside footer */
+  body :where(main, header, nav, section, article, aside, dialog, form, input, select, textarea, button, label, p, span, a, div, li, th, td):not(footer, footer *) {
+    font-weight: 500;
+  }
+
+  /* Extra boldness for headings outside footer */
+  body :where(h1, h2, h3, h4, h5, h6):not(footer, footer *) {
+    font-weight: 800;
+  }
+
+  /* Light mode contrast enhancement for non-footer muted text */
+  :where(main, header, nav, section, article, form):not(footer, footer *) .text-slate-500,
+  :where(main, header, nav, section, article, form):not(footer, footer *) .text-zinc-500 {
+    color: #334155;
+  }
+
+  :where(main, header, nav, section, article, form):not(footer, footer *) .text-slate-400,
+  :where(main, header, nav, section, article, form):not(footer, footer *) .text-zinc-400 {
+    color: #475569;
+  }
+
+  :where(main, header, nav, section, article, form):not(footer, footer *) .text-slate-600,
+  :where(main, header, nav, section, article, form):not(footer, footer *) .text-zinc-600 {
+    color: #0f172a;
+  }
+
+  /* Dark mode contrast enhancement for non-footer text - crisp and vivid */
+  .dark :where(main, header, nav, section, article, form):not(footer, footer *) .text-slate-500,
+  .dark :where(main, header, nav, section, article, form):not(footer, footer *) .text-zinc-500 {
+    color: #cbd5e1;
+  }
+
+  .dark :where(main, header, nav, section, article, form):not(footer, footer *) .text-slate-400,
+  .dark :where(main, header, nav, section, article, form):not(footer, footer *) .text-zinc-400 {
+    color: #e2e8f0;
+  }
+
+  .dark :where(main, header, nav, section, article, form):not(footer, footer *) .text-slate-300,
+  .dark :where(main, header, nav, section, article, form):not(footer, footer *) .text-zinc-300 {
+    color: #f8fafc;
+  }
+
+  /* Preserve Footer styles strictly intact */
+  footer, footer *, footer p, footer span, footer a, footer h1, footer h2, footer h3, footer h4, footer li {
+    font-weight: 400 !important;
+  }
+
+  footer h2, footer h3 {
+    font-weight: 700 !important;
+  }
+
+  footer .text-zinc-400 {
+    color: #a1a1aa !important;
+  }
+
+  footer .text-zinc-500 {
+    color: #71717a !important;
+  }
+
+  footer .text-zinc-300 {
+    color: #d4d4d8 !important;
+  }
+
+  /* Smooth transition for cards, headers, footers, inputs and borders during theme change */
+  div, header, footer, section, button, input, select, textarea, span, a, p, h1, h2, h3, h4, table, tr, td, th {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-duration: 350ms;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.25) 20%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite;
+  content: '';
+}
+
+.dark .animate-shimmer::after {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.03) 20%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* View Transitions API Animations */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(root) {
+  animation-name: theme-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: theme-fade-in;
+}
+
+@keyframes theme-fade-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+}
+
+@keyframes theme-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+

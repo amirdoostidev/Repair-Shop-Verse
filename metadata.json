@@ -1,0 +1,8 @@
+{
+  "name": "یدکی چین",
+  "description": "فروشگاه تخصصی لوازم یدکی و قطعات خودروهای چینی با امکان جستجوی پیشرفته بر اساس مدل و شماره فنی",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
